@@ -29,9 +29,11 @@ btnSubmit.className = 'btn';
 btnSubmit.id = 'btnSubmit';
 btnSubmit.type = 'submit';
 btnSubmit.textContent = 'Add Task';
+// ----------------text content--------------------------
 title.textContent = "Todo List ";
 titleTask.textContent = "Today's Tasks";
 titleDone.textContent = 'Done :';
+// ----------------append--------------------------
 header.appendChild(title);
 containerA.append(titleTask, taskContainer);
 containerB.append(titleDone, doneContainer);

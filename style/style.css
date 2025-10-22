@@ -15,9 +15,9 @@
   width: 100vw;
   height: 80vh;
 }
-#input{
-     width: 80vw;
-     margin-left: 10%;
+#input {
+  width: 80vw;
+  margin-left: 10%;
   border-radius: 10px;
 }
 .conttainer {
@@ -35,17 +35,16 @@
   margin-left: 4px;
 }
 #task {
-  
   margin-top: 5px;
   margin-left: 10px;
 }
 .header {
-    display: flex;
-    justify-content: center;
+  display: flex;
+  justify-content: center;
   /* background-color: rgb(143, 143, 235); */
   z-index: 24;
   width: 100%;
 }
-.title{
-    margin-left: 35%;
+.title {
+  margin-left: 35%;
 }

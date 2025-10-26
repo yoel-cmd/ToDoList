@@ -34,8 +34,14 @@
   border-radius: 10px;
   margin-left: 4px;
 }
+#btnremove {
+  width:5vw;
+  height: 5vh;
+}
 .task-item {
-  margin-top: 5px;
+  display: flex;
+  justify-content: space-around;
+  margin-top: 7px;
   margin-left: 10px;
 }
 .header {

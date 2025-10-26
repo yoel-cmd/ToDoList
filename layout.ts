@@ -18,11 +18,11 @@ const containerB=document.createElement('div')
 
 // ----------------containers--------------------
 const taskContainer=document.createElement("div")
-taskContainer.id='taskContainer'
+taskContainer.id='task'
 taskContainer.className='conttainer'
 
 const doneContainer=document.createElement("div")
-doneContainer.id='doneContainer'
+doneContainer.id='done'
 doneContainer.className='conttainer'
 
 // ----------------form--------------------------

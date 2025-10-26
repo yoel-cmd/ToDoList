@@ -14,10 +14,10 @@ var containerA = document.createElement('div');
 var containerB = document.createElement('div');
 // ----------------containers--------------------
 var taskContainer = document.createElement("div");
-taskContainer.id = 'taskContainer';
+taskContainer.id = 'task';
 taskContainer.className = 'conttainer';
 var doneContainer = document.createElement("div");
-doneContainer.id = 'doneContainer';
+doneContainer.id = 'done';
 doneContainer.className = 'conttainer';
 // ----------------form--------------------------
 var form = document.createElement('form');

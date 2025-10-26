@@ -1,24 +1,47 @@
 // ----------------Global variables --------------------------
 const taskContainer = document.getElementById(
-  "taskContainer"
+  "task"
 ) as HTMLDivElement;
 const doneContainer = document.getElementById(
-  "doneContainer"
+  "done"
 ) as HTMLDivElement;
 
 // ----------------Function --------------------------
+
 function createTaskElement(val: any, listName: string, id: any) {
   const task = document.createElement("div");
-  task.className = "task-it";
+  task.className = "task-item";
   const btnRemove = createBtnRemove(id, listName);
-  const cheackBoxBtn = cheackBox(task, val,  id);
-  task.append(cheackBoxBtn, val, btnRemove);
+  const cheackBoxBtn = cheackBox(task, val, id);
+  const text = creatText(task,val,id);
+
+  task.append(cheackBoxBtn, text, btnRemove);
   return task;
+}
+function creatText(task:any,val: string,id:any) {
+  const text = document.createElement("p");
+  text.textContent = val;
+  text.addEventListener("dblclick", () => {
+      text.contentEditable = "true"
+    text.focus();
+  });
+  text.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      text.contentEditable = "false"
+      removeFromLocalStorage(id,task.parentElement?.id)
+      writeTolocalStorage(text.textContent,task.parentElement?.id)
+    }else if(e.key==='Escape'){
+      e.preventDefault();
+      text.textContent=val;
+      text.contentEditable = "false"
+    }
+  });
+  return text;
 }
 function createBtnRemove(id: any, listName: string) {
   console.log("Id:", id);
   console.log("ListName:", listName);
-
   const btnRemove = document.createElement("button");
   btnRemove.id = "btnremove";
   btnRemove.className = "btn";
@@ -29,38 +52,21 @@ function createBtnRemove(id: any, listName: string) {
   });
   return btnRemove;
 }
-function removeFromLocalStorage(id: any, listName: string) {
-  const container = JSON.parse(localStorage.getItem(listName) || "[]");
-  const newArr = container.filter((task: any) => task.id !== id);
-
-  localStorage.setItem(listName, JSON.stringify(newArr));
-}
-function cheackBox(task: any, val: string,  id: any) {
+function cheackBox(task: any, val: string, id: any) {
   const cheackBox = document.createElement("input");
   cheackBox.type = "checkbox";
   cheackBox.addEventListener("click", () => {
-    if (task.parentElement?.id==='taskContainer') {
+    if (task.parentElement?.id === "task") {
       doneContainer.appendChild(task);
-      removeFromLocalStorage(id, 'task');
+      removeFromLocalStorage(id, "task");
       writeTolocalStorage(val, "done");
     } else {
       taskContainer.append(task);
-      removeFromLocalStorage(id, 'done');
+      removeFromLocalStorage(id, "done");
       writeTolocalStorage(val, "task");
     }
   });
   return cheackBox;
-}
-function writeTolocalStorage(text: string, list: string) {
-  const obj = {
-    text: text,
-    id: 0,
-  };
-  const local = JSON.parse(localStorage.getItem(list) || "[]");
-  local.length ? (obj.id = local[local.length - 1].id + 1) : (obj.id = 1);
-  local.push(obj);
-  localStorage.setItem(list, JSON.stringify(local));
-  loadTaskAndDone()
 }
 function createTask() {
   const input = document.querySelector<HTMLInputElement>("input");
@@ -76,6 +82,24 @@ function createTask() {
       input.value = "";
     }
   });
+}
+// ----------------LocalStorage --------------------------
+function removeFromLocalStorage(id: any, listName: string) {
+  const container = JSON.parse(localStorage.getItem(listName) || "[]");
+  const newArr = container.filter((task: any) => task.id !== id);
+
+  localStorage.setItem(listName, JSON.stringify(newArr));
+}
+function writeTolocalStorage(text: string, list: string) {
+  const obj = {
+    text: text,
+    id: 0,
+  };
+  const local = JSON.parse(localStorage.getItem(list) || "[]");
+  local.length ? (obj.id = local[local.length - 1].id + 1) : (obj.id = 1);
+  local.push(obj);
+  localStorage.setItem(list, JSON.stringify(local));
+  loadTaskAndDone();
 }
 function loadTaskAndDone() {
   taskContainer.innerHTML = "";

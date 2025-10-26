@@ -34,7 +34,8 @@
   border-radius: 10px;
   margin-left: 4px;
 }
-#btnremove {
+.btnContainer {
+  border-radius: 10px;
   width:5vw;
   height: 5vh;
 }
@@ -54,3 +55,13 @@
 .title {
   margin-left: 35%;
 }
+/* 
+#btnEdit{
+  display: none;
+}
+
+.task-item:hover{
+  #btnEdit{
+    display: inline;
+  }
+} */

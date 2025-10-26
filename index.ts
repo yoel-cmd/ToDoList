@@ -11,17 +11,22 @@ const doneContainer = document.getElementById(
 function createTaskElement(val: any, listName: string, id: any) {
   const task = document.createElement("div");
   task.className = "task-item";
+  const text=document.createElement('p');
+  text.textContent=val
   const btnRemove = createBtnRemove(id, listName);
   const cheackBoxBtn = cheackBox(task, val, id);
-  const text = creatText(task,val,id);
+  const BtnEditText = EditText(task,text,val,id);
 
-  task.append(cheackBoxBtn, text, btnRemove);
+  task.append(cheackBoxBtn,text, BtnEditText, btnRemove);
   return task;
 }
-function creatText(task:any,val: string,id:any) {
-  const text = document.createElement("p");
-  text.textContent = val;
-  text.addEventListener("dblclick", () => {
+function EditText(task:any,text:HTMLElement,val:string,id:any) {
+  const btnEdit=document.createElement('button')
+  btnEdit.className="btnContainer"
+  btnEdit.id="btnEdit"
+  btnEdit.textContent='Edit'
+ 
+  btnEdit.addEventListener("click", () => {
       text.contentEditable = "true"
     text.focus();
   });
@@ -37,14 +42,14 @@ function creatText(task:any,val: string,id:any) {
       text.contentEditable = "false"
     }
   });
-  return text;
+  return btnEdit;
 }
 function createBtnRemove(id: any, listName: string) {
   console.log("Id:", id);
   console.log("ListName:", listName);
   const btnRemove = document.createElement("button");
   btnRemove.id = "btnremove";
-  btnRemove.className = "btn";
+  btnRemove.className = "btnContainer";
   btnRemove.textContent = "remove";
   btnRemove.addEventListener("click", () => {
     btnRemove.parentElement?.remove();
@@ -150,6 +155,8 @@ function loadTaskAndDone() {
     }
   }
 }
+
+
 createTask();
 DeleteAllTask()
 DeleteDone()

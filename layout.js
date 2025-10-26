@@ -5,6 +5,16 @@ var main = document.createElement('main');
 main.className = 'main';
 var header = document.createElement('header');
 header.className = 'header';
+var footer = document.createElement('footer');
+footer.className = 'footere';
+var btnDeletAll = document.createElement('button');
+btnDeletAll.id = 'btnDeletAll';
+btnDeletAll.className = 'btn-footere';
+btnDeletAll.textContent = 'Delete All';
+var btnAllDone = document.createElement('button');
+btnAllDone.id = 'btnDeleteDone';
+btnAllDone.className = 'btn-footere';
+btnAllDone.textContent = 'Delete  Done';
 var title = document.createElement('h2');
 var titleTask = document.createElement('h2');
 titleTask.className = 'title';
@@ -37,8 +47,9 @@ titleDone.textContent = 'Done :';
 header.appendChild(title);
 containerA.append(titleTask, taskContainer);
 containerB.append(titleDone, doneContainer);
+footer.append(btnAllDone, btnDeletAll);
 main.append(containerA, containerB);
 form.append(input, btnSubmit);
 if (root) {
-    root.append(header, form, main);
+    root.append(header, form, main, footer);
 }

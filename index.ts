@@ -90,6 +90,28 @@ function removeFromLocalStorage(id: any, listName: string) {
 
   localStorage.setItem(listName, JSON.stringify(newArr));
 }
+function DeleteAllTask(){
+  const btnDeletAllTask = document.getElementById("btnDeletAll") as HTMLButtonElement;
+  btnDeletAllTask?.addEventListener('click',()=>{
+  let taskList = JSON.parse(localStorage.getItem("task") || "[]");
+  let doneList = JSON.parse(localStorage.getItem("done") || "[]");
+  taskList=[];
+  doneList=[];
+  localStorage.setItem('task',JSON.stringify(taskList))
+  localStorage.setItem('done',JSON.stringify(doneList))
+  loadTaskAndDone()
+  })
+
+}
+function DeleteDone(){
+  const btnDeletDone = document.getElementById("btnDeleteDone") as HTMLButtonElement;
+  btnDeletDone.addEventListener('click',()=>{
+    let doneList = JSON.parse(localStorage.getItem("done") || "[]");
+    doneList=[]
+    localStorage.setItem('done',JSON.stringify(doneList))
+    loadTaskAndDone()
+  })
+}
 function writeTolocalStorage(text: string, list: string) {
   const obj = {
     text: text,
@@ -129,4 +151,6 @@ function loadTaskAndDone() {
   }
 }
 createTask();
+DeleteAllTask()
+DeleteDone()
 loadTaskAndDone();

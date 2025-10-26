@@ -5,13 +5,30 @@ const root=document.getElementById('root')
 // ----------------create Elements--------------------
 const main=document.createElement('main')
 main.className='main';
+
 const header=document.createElement('header')
 header.className='header';
+
+const footer=document.createElement('footer')
+footer.className='footere'
+
+const btnDeletAll=document.createElement('button')
+btnDeletAll.id='btnDeletAll'
+btnDeletAll.className='btn-footere'
+btnDeletAll.textContent='Delete All'
+
+const btnAllDone=document.createElement('button')
+btnAllDone.id='btnDeleteDone'
+btnAllDone.className='btn-footere'
+btnAllDone.textContent='Delete  Done'
+
 const title=document.createElement('h2')
 const titleTask=document.createElement('h2')
 titleTask.className='title'
+
 const titleDone=document.createElement('h2')
 titleDone.className='title'
+
 const containerA=document.createElement('div')
 const containerB=document.createElement('div')
 
@@ -47,10 +64,11 @@ titleDone.textContent='Done :'
 header.appendChild(title)
 containerA.append(titleTask,taskContainer)
 containerB.append(titleDone,doneContainer)
+footer.append(btnAllDone,btnDeletAll)
 main.append(containerA,containerB)
 form.append(input,btnSubmit)
 if (root) {
-	root.append(header,form, main);
+	root.append(header,form, main,footer);
 }
 
 

@@ -84,6 +84,27 @@ function removeFromLocalStorage(id, listName) {
     var newArr = container.filter(function (task) { return task.id !== id; });
     localStorage.setItem(listName, JSON.stringify(newArr));
 }
+function DeleteAllTask() {
+    var btnDeletAllTask = document.getElementById("btnDeletAll");
+    btnDeletAllTask === null || btnDeletAllTask === void 0 ? void 0 : btnDeletAllTask.addEventListener('click', function () {
+        var taskList = JSON.parse(localStorage.getItem("task") || "[]");
+        var doneList = JSON.parse(localStorage.getItem("done") || "[]");
+        taskList = [];
+        doneList = [];
+        localStorage.setItem('task', JSON.stringify(taskList));
+        localStorage.setItem('done', JSON.stringify(doneList));
+        loadTaskAndDone();
+    });
+}
+function DeleteDone() {
+    var btnDeletDone = document.getElementById("btnDeleteDone");
+    btnDeletDone.addEventListener('click', function () {
+        var doneList = JSON.parse(localStorage.getItem("done") || "[]");
+        doneList = [];
+        localStorage.setItem('done', JSON.stringify(doneList));
+        loadTaskAndDone();
+    });
+}
 function writeTolocalStorage(text, list) {
     var obj = {
         text: text,
@@ -114,4 +135,6 @@ function loadTaskAndDone() {
     }
 }
 createTask();
+DeleteAllTask();
+DeleteDone();
 loadTaskAndDone();
